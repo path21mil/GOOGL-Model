@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>$GOOGL: Open-Source Community Financial Model 1.0 (2025–2030)</title>
+
+  <!-- Google Fonts: Inter for UI & JetBrains Mono for crisp tabular numbers -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            obsidian: '#090d16',
+            card: '#111827',
+            borderDark: '#1f2937',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    /* Base dark fintech styling and tabular numbers */
+    body {
+      background-color: #090d16;
+      color: #f3f4f6;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Subtle top radial ambient glow */
+    .ambient-bg {
+      background-image:
+        radial-gradient(ellipse 80% 40% at 50% -10%, rgba(59, 130, 246, 0.14), transparent),
+        radial-gradient(ellipse 50% 30% at 85% 0%, rgba(16, 185, 129, 0.08), transparent);
+    }
+
+    /* Custom sleek dark-mode range sliders */
+    input[type='range'] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 9999px;
+      background: #1f2937;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type='range']::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--thumb-color, #3b82f6);
+      border: 2px solid #090d16;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.12);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    input[type='range']::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.25);
+    }
+
+    input[type='range']::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--thumb-color, #3b82f6);
+      border: 2px solid #090d16;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.12);
+      transition: transform 0.12s ease;
+    }
+
+    .slider-blue { --thumb-color: #3b82f6; }
+    .slider-emerald { --thumb-color: #10b981; }
+    .slider-amber { --thumb-color: #f59e0b; }
+    .slider-rose { --thumb-color: #f43f5e; }
+
+    /* Custom subtle scrollbars for wide data tables on mobile */
+    .custom-scroll::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #090d16;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #374151;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #4b5563;
+    }
+
+    /* Smooth toast animation */
+    .toast-enter {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .toast-exit {
+      transform: translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="ambient-bg min-h-screen text-gray-100 selection:bg-blue-500/30 selection:text-blue-200">
+
+  <!-- Main Container -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- ==================== HEADER & ANCHOR BANNER ==================== -->
+    <header class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#1f2937] pb-5">
+      <div class="space-y-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-500/15 text-blue-400 border border-blue-500/30">
+            <span class="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse"></span>
+            OPEN-SOURCE MODEL v1.0
+          </span>
+          <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-[#111827] text-gray-400 border border-[#1f2937]">
+            Verified Anchor: Dec 3, 2026
+          </span>
+          <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+            Q3'26 Cloud Backlog: $561B
+          </span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+          <span class="text-blue-400">$GOOGL</span> Community Financial Model
+          <span class="text-gray-500 font-semibold text-xl sm:text-2xl">(2025–2030)</span>
+        </h1>
+        <p class="text-xs sm:text-sm text-gray-400 max-w-2xl leading-relaxed">
+          Interactive bottom-up Core Operating EPS &amp; AI CapEx Depreciation model for Alphabet Inc. Strips out equity mark-to-market volatility to isolate Cloud/TPU backlog monetization, 6-year server D&amp;A drag, and 2026–2027 capital structure dilution.
+        </p>
+      </div>
+
+      <!-- Quick Market Context Pill -->
+      <div class="flex flex-wrap items-center gap-3 bg-[#111827] border border-[#1f2937] rounded-xl px-4 py-3 text-xs">
+        <div>
+          <div class="text-gray-400 uppercase tracking-wider text-[10px]">Last Close</div>
+          <div class="font-mono font-bold text-white text-sm tabular-nums">$291.71</div>
+        </div>
+        <div class="h-7 w-px bg-[#1f2937]"></div>
+        <div>
+          <div class="text-gray-400 uppercase tracking-wider text-[10px]">Mkt Cap</div>
+          <div class="font-mono font-semibold text-gray-200 text-sm tabular-nums">~$3.58T</div>
+        </div>
+        <div class="h-7 w-px bg-[#1f2937]"></div>
+        <div>
+          <div class="text-gray-400 uppercase tracking-wider text-[10px]">52W Range</div>
+          <div class="font-mono font-medium text-gray-300 text-xs sm:text-sm tabular-nums">$270.70 – $408.61</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== 1. SCENARIO PRESET BAR ==================== -->
+    <section aria-label="Scenario Controls" class="bg-[#111827] border border-[#1f2937] rounded-2xl p-3 sm:p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-semibold uppercase tracking-wider text-gray-400 mr-1 hidden sm:inline">Preset:</span>
+        <button id="btn-preset-bear" type="button" onclick="applyPreset('bear')"
+          class="preset-btn flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all duration-150 cursor-pointer">
+          Bear Case
+        </button>
+        <button id="btn-preset-base" type="button" onclick="applyPreset('base')"
+          class="preset-btn flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all duration-150 cursor-pointer">
+          Base Case (Default)
+        </button>
+        <button id="btn-preset-bull" type="button" onclick="applyPreset('bull')"
+          class="preset-btn flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all duration-150 cursor-pointer">
+          Bull Case
+        </button>
+        <span id="custom-badge" class="hidden inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-500/15 text-amber-400 border border-amber-500/30">
+          Custom
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-reset" type="button" onclick="applyPreset('base')"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-[#090d16] hover:bg-gray-800 text-gray-300 border border-[#1f2937] transition-colors cursor-pointer">
+          Reset Defaults
+        </button>
+        <button id="btn-copy-summary" type="button" onclick="copyFinTwitSummary()"
+          class="flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-white shadow-lg shadow-blue-900/30 transition-all cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          Copy X / FinTwit Summary
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 2. KPI SUMMARY STRIP ==================== -->
+    <section aria-label="Key Valuation Metrics" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+      <!-- KPI 1: Current Price -->
+      <div class="bg-[#111827] border border-[#1f2937] rounded-2xl p-4 flex flex-col justify-between">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-gray-400">Current GOOGL Price</div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span class="text-2xl sm:text-3xl font-extrabold font-mono text-white tabular-nums">$291.71</span>
+        </div>
+        <div class="mt-2 text-xs text-gray-400 font-mono tabular-nums">
+          FY25 Core EPS: <span class="text-gray-200">$8.76</span> (33.3x)
+        </div>
+      </div>
+
+      <!-- KPI 2: 2027E Price Target -->
+      <div class="bg-[#111827] border border-[#1f2937] rounded-2xl p-4 flex flex-col justify-between">
+        <div class="flex items-center justify-between gap-1">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-gray-400">2027E Target</span>
+          <span id="kpi-2027-upside" class="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold tabular-nums">--</span>
+        </div>
+        <div class="mt-2">
+          <span id="kpi-2027-price" class="text-2xl sm:text-3xl font-extrabold font-mono text-blue-400 tabular-nums">--</span>
+        </div>
+        <div id="kpi-2027-sub" class="mt-2 text-xs text-gray-400 font-mono tabular-nums">--</div>
+      </div>
+
+      <!-- KPI 3: 2030E Price Target -->
+      <div class="bg-[#111827] border border-emerald-500/30 rounded-2xl p-4 flex flex-col justify-between shadow-lg shadow-emerald-950/20">
+        <div class="flex items-center justify-between gap-1">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400">2030E Target</span>
+          <span id="kpi-2030-upside" class="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold tabular-nums">--</span>
+        </div>
+        <div class="mt-2">
+          <span id="kpi-2030-price" class="text-2xl sm:text-3xl font-extrabold font-mono text-emerald-400 tabular-nums">--</span>
+        </div>
+        <div id="kpi-2030-cagr" class="mt-2 text-xs text-gray-300 font-mono tabular-nums">--</div>
+      </div>
+
+      <!-- KPI 4: 2030E Total Revenue -->
+      <div class="bg-[#111827] border border-[#1f2937] rounded-2xl p-4 flex flex-col justify-between">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-gray-400">2030E Total Revenue</div>
+        <div class="mt-2">
+          <span id="kpi-2030-rev" class="text-2xl sm:text-3xl font-extrabold font-mono text-white tabular-nums">--</span>
+        </div>
+        <div id="kpi-2030-cloud-sub" class="mt-2 text-xs text-gray-400 font-mono tabular-nums">--</div>
+      </div>
+
+      <!-- KPI 5: 2030E Implied Market Cap -->
+      <div class="col-span-2 md:col-span-1 bg-[#111827] border border-[#1f2937] rounded-2xl p-4 flex flex-col justify-between">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-gray-400">2030E Implied Mkt Cap</div>
+        <div class="mt-2">
+          <span id="kpi-2030-mcap" class="text-2xl sm:text-3xl font-extrabold font-mono text-amber-400 tabular-nums">--</span>
+        </div>
+        <div id="kpi-2030-shares-sub" class="mt-2 text-xs text-gray-400 font-mono tabular-nums">--</div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. VISUAL CHARTS SECTION ==================== -->
+    <section aria-label="Interactive Financial Charts" class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
+      <!-- Chart 1: Price Target Trajectory -->
+      <div class="bg-[#111827] border border-[#1f2937] rounded-2xl p-4 sm:p-5 flex flex-col">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-white">GOOGL Price Target Trajectory (2025A–2030E)</h2>
+            <p class="text-xs text-gray-400">Implied price vs. $291.71 current market reference</p>
+          </div>
+          <span id="chart1-sotp-tag" class="hidden px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+            +Waymo SOTP
+          </span>
+        </div>
+        <div class="relative w-full h-64 sm:h-72">
+          <canvas id="priceTrajectoryChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Chart 2: Stacked Revenue Mix by Segment -->
+      <div class="bg-[#111827] border border-[#1f2937] rounded-2xl p-4 sm:p-5 flex flex-col">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-white">Revenue Mix by Segment ($B, 2025A–2030E)</h2>
+            <p class="text-xs text-gray-400">Cloud &amp; TPU systems scaling into Alphabet’s twin growth engine</p>
+          </div>
+          <span id="chart2-cloud-share" class="px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 tabular-nums">
+            --
+          </span>
+        </div>
+        <div class="relative w-full h-64 sm:h-72">
+          <canvas id="revenueMixChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. INTERACTIVE ASSUMPTIONS PANEL ==================== -->
+    <section aria-label="Model Assumptions" class="space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm sm:text-base font-bold uppercase tracking-wider text-gray-300 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+          Interactive Model Drivers
+        </h2>
+        <button type="button" onclick="toggleAllAssumptionCards()" id="btn-toggle-cards"
+          class="text-xs font-medium text-gray-400 hover:text-white transition-colors cursor-pointer">
+          Collapse All Cards
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+
+        <!-- CARD A: Segment Growth Engines -->
+        <div class="bg-[#111827] border border-[#1f2937] rounded-2xl overflow-hidden">
+          <button type="button" onclick="toggleCard('card-a-body', 'card-a-chev')"
+            class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-gray-800/40 transition-colors cursor-pointer">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+              <span class="font-bold text-sm text-white">A. Segment Growth Engines</span>
+            </div>
+            <svg id="card-a-chev" class="w-4 h-4 text-gray-400 transition-transform duration-200 rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="card-a-body" class="assumption-body px-5 pb-5 pt-1 space-y-4 border-t border-[#1f2937]/70">
+            <!-- Cloud Growth 2027 -->
+            <div>
+              <div class="flex justify-between items-center text-xs mb-1.5">
+                <label for="in-cloudGrowth27" class="text-gray-300 font-medium">Google Cloud &amp; TPU Growth 2027E</label>
+                <span id="val-cloudGrowth27" class="font-mono font-bold text-emerald-400 tabular-nums">55.0%</span>
+              </div>
+              <input id="in-cloudGrowth27" type="range" min="25" max="90" step="1" value="55" class="slider-emerald" />
+              <div id="cloud-taper-note" class="text-[11px] text-gray-500 mt-1 font-mono tabular-nums">
+                Tapers smoothly: 2027E 55% → 2028E 40% → 2029E 29% → 2030E 21%
+              </div>
+            </div>
+            <!-- Search Growth -->
+            <div>
+              <div class="flex justify-between items-center text-xs mb-1.5">
+                <label for="in-searchGrowth" class="text-gray-300 font-medium">Search &amp; AI Mode Annual Growth</label>
+                <span id="val-searchGrowth" class="font-mono font-bold text-blue-400 tabular-nums">12.0%</span>
+              </div>
+              <input id="in-searchGrowth" type="range" min="2" max="20" step="0.5" value="12" class="slider-blue" />
+            </div>
+            <!-- YouTube Ads Growth -->
+            <div>
+              <div class="flex justify-between items-center text-xs mb-1.5">
+                <label for="in-ytGrowth" class="text-gray-300 font-medium">YouTube Ads Annual Growth</label>
+                <span id="val-ytGrowth" class="font-mono font-bold text-blue-400 tabular-nums">12.0%</span>
+              </div>
+              <input id="in-ytGrowth" type="range" min="4" max="22" step="0.5" value="12" class="slider-blue" />
+            </div>
+            <!-- Subs, Platforms & Devices Growth -->
+            <div>
+              <div class="flex justify-between items-center text-xs mb-1.5">
+                <label for="in-subsGrowth" class="text-gray-300 font-medium">Subs, Platforms &amp; Devices Growth</label>
+                <span id="val-subsGrowth" class="font-mono font-bold text-blue-400 tabular-nums">14.0%</span>
+              </div>
+              <input id="in-subsGrowth" type="range" min="5" max="25" step="0.5" value="14" class="slider-blue" />
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD B: Margins & AI CapEx Depreciation Drag -->
+        <div class="bg-[#111827] border border-[#1f2937] rounded-2xl overflow-hidden">
+          <button type="button" onclick="toggleCard('card-b-body', 'card-b-chev')"
+            class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-gray-800/40 transition-colors cursor-pointer">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+              <span class="font-bold text-sm text-white">B. Margins &amp; AI CapEx Depreciation Drag</span>
+            </div>
+            <svg id="card-b-chev" class="w-4 h-4 text-gray-400 transition-transform duration-200 rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="card-b-body" class="assumption-body px-5 pb-5 pt-1 space-y-4 border-t border-[#1f2937]/70">
+            <!-- Google Services Margin -->
+            <div>
+              <div class="flex justify-between items-center text-xs mb-1.5">
+                <label for="in-servicesMargin" class="text-gray-300 font-medium">Google Services Operating Margin</label>
+                <span id="val-servicesMargin" class="font-mono font-bold text-amber-400 tabular-nums">41.0%</span>
+              </div>
+              <input id="in-servicesMargin" type="range" min="34" max="46" step="0.5" value="41" class="slider-amber" />
+            </div>
+            <!-- Google Cloud Margin -->
+            <div>
+              <div class="flex justify-between items-center text-xs mb-1.5">
+                <label for="in-cloudMargin" class="text-gray-300 font-medium">Google Cloud Operating Margin <span class="text-gray-500">(Q3'26: 36.2%)</span></label>
+                <span id="val-cloudMargin" class="font-mono font-bold text-amber-400 tabular-nums">35.0%</span>
+              </div>
+              <input id="in-cloudMargin" type="range" min="20" max="45" step="0.5" value="35" class="slider-amber" />
+            </div>
+            <!-- 2027 Peak AI CapEx -->
+            <div>
+              <div class="flex justify-between items-center text-xs mb-1.5">
+                <label for="in-peakCapex27" class="text-gray-300 font-medium">2027E Peak AI CapEx ($B)</label>
+                <span id="val-peakCapex27" class="font-mono font-bold text-rose-400 tabular-nums">$240B</span>
+              </div>
+              <input id="in-peakCapex27" type="range" min="160" max="320" step="5" value="240" class="slider-rose" />
+              <div id="da-drag-readout" class="text-[11px] text-amber-400/90 mt-1 font-mono tabular-nums">
+                6-yr Server/TPU Inc. D&amp;A Drag: Peak 4.2% of Rev in 2029E
+              </div>
+            </div>
+            <!-- Effective Tax Rate -->
+            <div>
+              <div class="flex justify-between items-center text-xs mb-1.5">
+                <label for="in-taxRate" class="text-gray-300 font-medium">Effective Core Tax Rate</label>
+                <span id="val-taxRate" class="font-mono font-bold text-gray-200 tabular-nums">17.0%</span>
+              </div>
+              <input id="in-taxRate" type="range" min="13" max="22" step="0.5" value="17" class="slider-amber" />
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD C: Funding, Dilution & Buybacks -->
+        <div class="bg-[#111827] border border-[#1f2937] rounded-2xl overflow-hidden">
+          <button type="button" onclick="toggleCard('card-c-body', 'card-c-chev')"
+            class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-gray-800/40 transition-colors cursor-pointer">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+              <span class="font-bold text-sm text-white">C. Funding, Dilution &amp; Buybacks</span>
+            </div>
+            <svg id="card-c-chev" class="w-4 h-4 text-gray-400 transition-transform duration-200 rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="card-c-body" class="assumption-body px-5 pb-5 pt-1 space-y-4 border-t border-[#1f2937]/70">
+            <!-- 2026-2027 Share Dilution -->
+            <div>
+              <div class="flex justify-between items-center text-xs mb-1.5">
+                <label for="in-dil2627" class="text-gray-300 font-medium">2026–2027 Annual Share Dilution <span class="text-gray-500">(ATM + SBC)</span></label>
+                <span id="val-dil2627" class="font-mono font-bold text-rose-400 tabular-nums">+1.5%</span>
+              </div>
+              <input id="in-dil2627" type="range" min="-2.0" max="4.0" step="0.25" value="1.5" class="slider-rose" />
+              <div class="text-[11px] text-gray-500 mt-1">Reflects $30.5B June equity raise, $27.6B ATM remaining &amp; $30.4B TTM SBC</div>
+            </div>
+            <!-- 2028-2030 Net Buybacks -->
+            <div>
+              <div class="flex justify-between items-center text-xs mb-1.5">
+                <label for="in-buyback2830" class="text-gray-300 font-medium">2028–2030 Annual Net Share Change <span class="text-gray-500">(Buybacks)</span></label>
+                <span id="val-buyback2830" class="font-mono font-bold text-emerald-400 tabular-nums">-1.5%</span>
+              </div>
+              <input id="in-buyback2830" type="range" min="-4.0" max="2.0" step="0.25" value="-1.5" class="slider-emerald" />
+              <div class="text-[11px] text-gray-500 mt-1">Negative = net share retirement as FCF inflects post-2027 CapEx peak</div>
+            </div>
+            <!-- Net Interest Expense -->
+            <div>
+              <div class="flex justify-between items-center text-xs mb-1.5">
+                <label for="in-netInterest" class="text-gray-300 font-medium">Annual Net Interest Expense <span class="text-gray-500">($80.5B+ bonds)</span></label>
+                <span id="val-netInterest" class="font-mono font-bold text-rose-400 tabular-nums">$3.5B</span>
+              </div>
+              <input id="in-netInterest" type="range" min="0" max="8" step="0.25" value="3.5" class="slider-rose" />
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD D: Valuation Multiples & Waymo SOTP -->
+        <div class="bg-[#111827] border border-[#1f2937] rounded-2xl overflow-hidden">
+          <button type="button" onclick="toggleCard('card-d-body', 'card-d-chev')"
+            class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-gray-800/40 transition-colors cursor-pointer">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              <span class="font-bold text-sm text-white">D. Valuation Multiples (P/E) &amp; Waymo SOTP</span>
+            </div>
+            <svg id="card-d-chev" class="w-4 h-4 text-gray-400 transition-transform duration-200 rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="card-d-body" class="assumption-body px-5 pb-5 pt-2 space-y-4 border-t border-[#1f2937]/70">
+            <!-- Individual P/E Sliders Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-5 gap-3">
+              <div class="bg-[#090d16] border border-[#1f2937] rounded-xl p-2.5">
+                <div class="flex justify-between items-center text-[11px] mb-1">
+                  <span class="text-gray-400 font-semibold">2026E</span>
+                  <span id="val-pe2026" class="font-mono font-bold text-emerald-400 tabular-nums">26x</span>
+                </div>
+                <input id="in-pe2026" type="range" min="14" max="38" step="1" value="26" class="slider-emerald" />
+              </div>
+              <div class="bg-[#090d16] border border-[#1f2937] rounded-xl p-2.5">
+                <div class="flex justify-between items-center text-[11px] mb-1">
+                  <span class="text-gray-400 font-semibold">2027E</span>
+                  <span id="val-pe2027" class="font-mono font-bold text-emerald-400 tabular-nums">25x</span>
+                </div>
+                <input id="in-pe2027" type="range" min="14" max="38" step="1" value="25" class="slider-emerald" />
+              </div>
+              <div class="bg-[#090d16] border border-[#1f2937] rounded-xl p-2.5">
+                <div class="flex justify-between items-center text-[11px] mb-1">
+                  <span class="text-gray-400 font-semibold">2028E</span>
+                  <span id="val-pe2028" class="font-mono font-bold text-emerald-400 tabular-nums">23x</span>
+                </div>
+                <input id="in-pe2028" type="range" min="12" max="35" step="1" value="23" class="slider-emerald" />
+              </div>
+              <div class="bg-[#090d16] border border-[#1f2937] rounded-xl p-2.5">
+                <div class="flex justify-between items-center text-[11px] mb-1">
+                  <span class="text-gray-400 font-semibold">2029E</span>
+                  <span id="val-pe2029" class="font-mono font-bold text-emerald-400 tabular-nums">21x</span>
+                </div>
+                <input id="in-pe2029" type="range" min="12" max="32" step="1" value="21" class="slider-emerald" />
+              </div>
+              <div class="bg-[#090d16] border border-[#1f2937] rounded-xl p-2.5">
+                <div class="flex justify-between items-center text-[11px] mb-1">
+                  <span class="text-gray-400 font-semibold">2030E</span>
+                  <span id="val-pe2030" class="font-mono font-bold text-emerald-400 tabular-nums">20x</span>
+                </div>
+                <input id="in-pe2030" type="range" min="12" max="30" step="1" value="20" class="slider-emerald" />
+              </div>
+            </div>
+
+            <!-- Waymo / Other Bets SOTP Toggle -->
+            <div class="bg-[#090d16] border border-[#1f2937] rounded-xl p-3.5 space-y-3">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-xs font-semibold text-white">Include Waymo / Other Bets SOTP Value</div>
+                  <div class="text-[11px] text-gray-400">Off by default for pure Core Operating P/E; scales 35%→100% across 2026E–2030E</div>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                  <input id="in-waymoEnabled" type="checkbox" class="sr-only peer" />
+                  <div class="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                </label>
+              </div>
+              <div id="waymo-slider-wrap" class="hidden pt-2 border-t border-[#1f2937]">
+                <div class="flex justify-between items-center text-xs mb-1.5">
+                  <label for="in-waymo2030" class="text-emerald-300 font-medium">2030E Waymo / Other Bets Valuation ($B)</label>
+                  <span id="val-waymo2030" class="font-mono font-bold text-emerald-400 tabular-nums">$200B</span>
+                </div>
+                <input id="in-waymo2030" type="range" min="50" max="500" step="10" value="200" class="slider-emerald" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 5. FULL YEAR-BY-YEAR MODEL TABLE ==================== -->
+    <section aria-label="Financial Projection Table" class="bg-[#111827] border border-[#1f2937] rounded-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-[#1f2937] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold text-white">Alphabet Inc. ($GOOGL) — 2025A to 2030E Core Operating Model</h2>
+          <p class="text-xs text-gray-400">All dollar figures in USD Billions ($B) except Per-Share ($) and Market Cap ($T). Excludes equity security mark-to-market swings.</p>
+        </div>
+        <span class="text-[11px] font-mono text-gray-400 bg-[#090d16] px-2.5 py-1 rounded-lg border border-[#1f2937] self-start sm:self-auto">
+          Q3'26 Run-Rate: &gt;$510B Rev | FCF -$9.1B
+        </span>
+      </div>
+
+      <div class="overflow-x-auto custom-scroll">
+        <table class="w-full text-right border-collapse min-w-[960px]">
+          <thead>
+            <tr class="bg-[#090d16]/80 border-b border-[#1f2937] text-[11px] uppercase tracking-wider text-gray-400 font-semibold">
+              <th class="py-3 px-4 text-left sticky left-0 bg-[#0d1320] z-10">Fiscal Year</th>
+              <th class="py-3 px-3">Total Rev &amp; YoY</th>
+              <th class="py-3 px-3">Cloud &amp; TPU</th>
+              <th class="py-3 px-3">Core OpInc &amp; Mgn</th>
+              <th class="py-3 px-3">CapEx / D&amp;A Drag</th>
+              <th class="py-3 px-3">Core Net Inc</th>
+              <th class="py-3 px-3">Dil. Shares</th>
+              <th class="py-3 px-3">Core EPS</th>
+              <th class="py-3 px-3">P/E</th>
+              <th class="py-3 px-4">Implied Price &amp; Cap</th>
+            </tr>
+          </thead>
+          <tbody id="model-table-body" class="divide-y divide-[#1f2937] text-xs sm:text-sm font-mono tabular-nums">
+            <!-- Dynamically populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== 6. EXPANDABLE SEGMENT & VALUATION MATH ACCORDIONS ==================== -->
+    <section aria-label="Transparent Formula Ledger" class="space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold uppercase tracking-wider text-gray-300 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            Show Segment &amp; Valuation Math (2026E–2030E)
+          </h2>
+          <p class="text-xs text-gray-400 mt-0.5">Click any projected year to audit exact segment revenues, 6-year CapEx depreciation drag, share bridge, and valuation formula.</p>
+        </div>
+        <button type="button" onclick="toggleAllAccordions()" id="btn-toggle-accordions"
+          class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#111827] hover:bg-gray-800 text-gray-300 border border-[#1f2937] transition-colors cursor-pointer">
+          Expand All Years
+        </button>
+      </div>
+
+      <div id="math-accordions" class="space-y-2.5">
+        <!-- Dynamically populated by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== 7. FOOTER RELEASE NOTES & METHODOLOGY ==================== -->
+    <footer class="bg-[#111827] border border-[#1f2937] rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1f2937] pb-3">
+        <h3 class="text-sm font-bold text-white uppercase tracking-wider">Release Notes &amp; Methodology (v1.0)</h3>
+        <span class="text-xs font-mono text-gray-400">Open-Source • Zero Paid Dependencies • Built for FinTwit</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-gray-400 leading-relaxed">
+        <div class="space-y-2">
+          <p>
+            <strong class="text-gray-200">1. Core Operating EPS vs. GAAP Noise:</strong> Alphabet’s GAAP net income now swings sharply quarter-to-quarter due to mark-to-market gains and losses on private/public equity stakes (e.g., SpaceX &amp; Anthropic holdings). This model strips out non-operating investment volatility and taxes consolidated Core Operating Income (less Net Interest) at your chosen Effective Tax Rate (FY25 anchor: $129.0B OpInc → ~$107.1B Core Net Income, $8.76 Core EPS vs. $10.81 GAAP EPS).
+          </p>
+          <p>
+            <strong class="text-gray-200">2. $561B Cloud Backlog &amp; TPU Monetization:</strong> Anchored to Q3 2026 actuals ($30.7B Cloud rev, +103% YoY, 36.2% margin, $561B backlog), 2026E Cloud is anchored near $110B (~+90% YoY) before applying your 2027E growth slider and a smooth geometric taper (×0.72/yr) through 2030E as TPU systems sales and enterprise AI workloads mature.
+          </p>
+        </div>
+        <div class="space-y-2">
+          <p>
+            <strong class="text-gray-200">3. $195B–$205B CapEx &amp; 6-Year D&amp;A Drag:</strong> Management guided FY26 CapEx to $195B–$205B ($200B midpoint) with a “significant increase” in 2027 (default $240B peak, normalizing to 90% / 82% / 78% of peak in 2028–2030). Excess CapEx above a normalized 18% of revenue run-rate has its 60% short-lived server/TPU allocation depreciated straight-line over 6 years (half-year convention in deployment year), explicitly dragging operating margins before inflecting post-2029.
+          </p>
+          <p>
+            <strong class="text-gray-200">4. Funding Bridge &amp; Share Count Inflection:</strong> With Q3’26 FCF turning negative (-$9.1B), Alphabet shifted temporarily from buybacks to external funding ($30.5B June equity raise, $27.6B remaining ATM, $30.4B TTM SBC, and $80.5B 2026 bond issuance; shares rose from 12.09B in Dec’25 to 12.29B in Sept’26). The model captures near-term dilution (2026–2027) and net interest load before modeling buyback resumption in 2028–2030 as FCF rebounds.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-[#1f2937] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-gray-500">
+        <span>Disclaimer: Open-source educational community financial model. Not investment advice. Verify all figures against Alphabet Inc. SEC filings.</span>
+        <span class="font-mono">Anchor Price: $291.71 (Dec 3, 2026)</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Toast Notification (replaces alert()) -->
+  <div id="toast" role="status" aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 toast-exit transition-all duration-200 bg-[#111827] border border-emerald-500/40 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm font-medium">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-msg">Copied to clipboard!</span>
+  </div>
+
+  <!-- ==================== MODEL ENGINE & UI LOGIC ==================== -->
+  <script>
+    'use strict';
+
+    // ------------------------------------------------------------------
+    // 1. VERIFIED ANCHOR DATA (as of Dec 3, 2026)
+    // ------------------------------------------------------------------
+    const ANCHOR = {
+      currentPrice: 291.71,
+      currentMktCapT: 3.58,
+      fy25: {
+        year: '2025A',
+        search: 224.5,
+        youtube: 40.0,
+        network: 30.0,
+        subs: 48.7,
+        cloud: 58.0,
+        otherBets: 1.6,
+        totalRev: 402.8,
+        opInc: 129.0,
+        capex: 91.4,
+        daDrag: 0.0,
+        coreNetInc: 107.07, // 129.0 * (1 - 0.17) = 107.07 (~$107.1B)
+        gaapNetInc: 132.2,
+        dilutedShares: 12.23, // $107.07B / 12.23B = $8.76 Core EPS; $132.2B / 12.23B = $10.81 GAAP EPS
+        coreEps: 8.76,
+        gaapEps: 10.81,
+      },
+      // Semi-fixed Alphabet-level shared AI R&D & Other Bets operating loss ($B)
+      sharedAiCost: {
+        2026: 25.0,
+        2027: 27.5,
+        2028: 30.0,
+        2029: 32.5,
+        2030: 35.0,
+      },
+      // Waymo / Other Bets SOTP realization ramp across years (% of 2030 valuation)
+      waymoRamp: {
+        2026: 0.35,
+        2027: 0.50,
+        2028: 0.65,
+        2029: 0.82,
+        2030: 1.00,
+      },
+    };
+
+    // ------------------------------------------------------------------
+    // 2. SCENARIO PRESETS
+    // ------------------------------------------------------------------
+    const PRESETS = {
+      bear: {
+        cloudGrowth27: 32,
+        searchGrowth: 6,
+        ytGrowth: 7,
+        subsGrowth: 8,
+        servicesMargin: 37,
+        cloudMargin: 28,
+        peakCapex27: 275,
+        taxRate: 19,
+        dil2627: 2.5,
+        buyback2830: 0.0,
+        netInterest: 5.5,
+        pe2026: 21,
+        pe2027: 20,
+        pe2028: 18,
+        pe2029: 17,
+        pe2030: 16,
+        waymoEnabled: false,
+        waymo2030: 100,
+      },
+      base: {
+        cloudGrowth27: 55,
+        searchGrowth: 12,
+        ytGrowth: 12,
+        subsGrowth: 14,
+        servicesMargin: 41,
+        cloudMargin: 35,
+        peakCapex27: 240,
+        taxRate: 17,
+        dil2627: 1.5,
+        buyback2830: -1.5,
+        netInterest: 3.5,
+        pe2026: 26,
+        pe2027: 25,
+        pe2028: 23,
+        pe2029: 21,
+        pe2030: 20,
+        waymoEnabled: false,
+        waymo2030: 200,
+      },
+      bull: {
+        cloudGrowth27: 75,
+        searchGrowth: 16,
+        ytGrowth: 16,
+        subsGrowth: 18,
+        servicesMargin: 43,
+        cloudMargin: 40,
+        peakCapex27: 250,
+        taxRate: 16,
+        dil2627: 1.0,
+        buyback2830: -3.0,
+        netInterest: 2.5,
+        pe2026: 29,
+        pe2027: 28,
+        pe2028: 26,
+        pe2029: 25,
+        pe2030: 24,
+        waymoEnabled: true,
+        waymo2030: 350,
+      },
+    };
+
+    // Global application state
+    let state = { ...PRESETS.base };
+    let activePreset = 'base';
+    let lastModelResults = [];
+    let openAccordions = new Set([2027]); // Open 2027E by default so users immediately see the ledger
+    let priceChart = null;
+    let revChart = null;
+    let allCardsExpanded = true;
+
+    // ------------------------------------------------------------------
+    // 3. CORE FINANCIAL ENGINE (2025A–2030E)
+    // ------------------------------------------------------------------
+    function calculateModel(s) {
+      const results = [];
+
+      // 2025A Actual Anchor Row
+      const r2025 = {
+        yearNum: 2025,
+        label: '2025A',
+        isActual: true,
+        segments: {
+          search: ANCHOR.fy25.search,
+          youtube: ANCHOR.fy25.youtube,
+          network: ANCHOR.fy25.network,
+          subs: ANCHOR.fy25.subs,
+          cloud: ANCHOR.fy25.cloud,
+          otherBets: ANCHOR.fy25.otherBets,
+        },
+        segGrowth: { search: null, youtube: null, network: null, subs: null, cloud: null, otherBets: null },
+        totalRev: ANCHOR.fy25.totalRev,
+        revYoY: null,
+        servicesRev: ANCHOR.fy25.search + ANCHOR.fy25.youtube + ANCHOR.fy25.network + ANCHOR.fy25.subs,
+        servicesOI: 139.0,
+        cloudOI: 12.8,
+        sharedDrag: 22.8,
+        capex: ANCHOR.fy25.capex,
+        excessCapex: 0,
+        daDrag: 0,
+        daDragPct: 0,
+        coreOpInc: ANCHOR.fy25.opInc,
+        opMargin: (ANCHOR.fy25.opInc / ANCHOR.fy25.totalRev) * 100,
+        netInterest: 0,
+        preTaxInc: ANCHOR.fy25.opInc,
+        taxExpense: ANCHOR.fy25.opInc * 0.17,
+        coreNetInc: ANCHOR.fy25.coreNetInc,
+        priorShares: 12.23,
+        shareChangePct: 0,
+        shares: ANCHOR.fy25.dilutedShares,
+        coreEps: ANCHOR.fy25.coreEps,
+        pe: ANCHOR.currentPrice / ANCHOR.fy25.coreEps, // 33.3x at current price
+        corePrice: ANCHOR.currentPrice,
+        waymoVal: 0,
+        waymoPerShare: 0,
+        impliedPrice: ANCHOR.currentPrice,
+        impliedMktCapT: ANCHOR.currentMktCapT,
+        upsidePct: 0,
+      };
+      results.push(r2025);
+
+      // Cloud growth trajectory: 2026E anchored to Q3'26 actuals (~90% YoY, minor sensitivity),
+      // 2027E set by user slider, then smooth geometric taper (x0.72/yr) through 2030E
+      const gCloud27 = s.cloudGrowth27 / 100;
+      const cloudGrowthByYear = {
+        2026: Math.max(0.75, 0.90 + (gCloud27 - 0.55) * 0.15),
+        2027: gCloud27,
+        2028: Math.max(0.12, gCloud27 * 0.72),
+        2029: Math.max(0.10, Math.max(0.12, gCloud27 * 0.72) * 0.72),
+        2030: Math.max(0.08, Math.max(0.10, Math.max(0.12, gCloud27 * 0.72) * 0.72) * 0.72),
+      };
+
+      const gSearch = s.searchGrowth / 100;
+      const gYt = s.ytGrowth / 100;
+      const gSubs = s.subsGrowth / 100;
+
+      // CapEx curve: 2026E = $200B guidance midpoint; 2027E = user Peak slider;
+      // 2028-2030 smooth post-peak normalization
+      const capexByYear = {
+        2026: 200.0,
+        2027: s.peakCapex27,
+        2028: +(s.peakCapex27 * 0.90).toFixed(1),
+        2029: +(s.peakCapex27 * 0.82).toFixed(1),
+        2030: +(s.peakCapex27 * 0.78).toFixed(1),
+      };
+
+      const peByYear = {
+        2026: s.pe2026,
+        2027: s.pe2027,
+        2028: s.pe2028,
+        2029: s.pe2029,
+        2030: s.pe2030,
+      };
+
+      // Other Bets baseline ramp (Waymo commercial ride-hailing scale)
+      const otherBetsByYear = {
+        2026: 2.0,
+        2027: 2.8,
+        2028: 4.0,
+        2029: 5.6,
+        2030: 7.8,
+      };
+
+      // Track annual excess server/TPU CapEx cohorts for 6-year straight-line D&A waterfall
+      const excessServerCohorts = []; // array of { year, annualDA }
+
+      let prev = r2025;
+      const projYears = [2026, 2027, 2028, 2029, 2030];
+
+      for (const yr of projYears) {
+        const gNet = yr === 2026 ? 0.0 : -0.015; // Network flat in '26, slight -1.5% secular drift thereafter
+        const search = prev.segments.search * (1 + gSearch);
+        const youtube = prev.segments.youtube * (1 + gYt);
+        const network = prev.segments.network * (1 + gNet);
+        const subs = prev.segments.subs * (1 + gSubs);
+        const cloud = prev.segments.cloud * (1 + cloudGrowthByYear[yr]);
+        const otherBets = otherBetsByYear[yr];
+
+        const servicesRev = search + youtube + network + subs;
+        const totalRev = servicesRev + cloud + otherBets;
+        const revYoY = ((totalRev / prev.totalRev) - 1) * 100;
+
+        // Segment Operating Incomes
+        const servicesOI = servicesRev * (s.servicesMargin / 100);
+        const cloudOI = cloud * (s.cloudMargin / 100);
+        const sharedDrag = ANCHOR.sharedAiCost[yr];
+
+        // Incremental 6-Year Server/TPU CapEx Depreciation Drag
+        // Baseline sustaining CapEx already baked into segment margins = 18% of revenue.
+        // 60% of excess AI CapEx is short-lived servers/TPUs depreciated straight-line over 6 years
+        // (half-year convention in deployment year, full 1/6th in subsequent years).
+        const capex = capexByYear[yr];
+        const baselineCapex = totalRev * 0.18;
+        const excessCapex = Math.max(0, capex - baselineCapex);
+        const excessServerCapex = excessCapex * 0.60;
+        const annualDA = excessServerCapex / 6.0;
+
+        let daDrag = 0;
+        for (const cohort of excessServerCohorts) {
+          if (yr - cohort.year < 6) {
+            daDrag += cohort.annualDA;
+          }
+        }
+        // Add half-year depreciation for current year's excess deployment
+        daDrag += annualDA * 0.5;
+        excessServerCohorts.push({ year: yr, annualDA });
+
+        const daDragPct = (daDrag / totalRev) * 100;
+
+        // Consolidated Core Operating Income
+        const coreOpInc = servicesOI + cloudOI - sharedDrag - daDrag;
+        const opMargin = (coreOpInc / totalRev) * 100;
+
+        // Interest, Tax & Core Operating Net Income
+        const netInterest = s.netInterest;
+        const preTaxInc = coreOpInc - netInterest;
+        const taxRateDec = s.taxRate / 100;
+        const taxExpense = Math.max(0, preTaxInc * taxRateDec);
+        const coreNetInc = preTaxInc - taxExpense;
+
+        // Diluted Share Count Bridge
+        const shareChangePct = yr <= 2027 ? s.dil2627 : s.buyback2830;
+        const priorShares = prev.shares;
+        const shares = priorShares * (1 + shareChangePct / 100);
+
+        // Per-Share & Valuation
+        const coreEps = coreNetInc / shares;
+        const pe = peByYear[yr];
+        const corePrice = Math.max(0, coreEps * pe);
+
+        const waymoVal = s.waymoEnabled ? s.waymo2030 * ANCHOR.waymoRamp[yr] : 0;
+        const waymoPerShare = waymoVal / shares;
+
+        const impliedPrice = corePrice + waymoPerShare;
+        const impliedMktCapT = (impliedPrice * shares) / 1000;
+        const upsidePct = ((impliedPrice / ANCHOR.currentPrice) - 1) * 100;
+
+        const row = {
+          yearNum: yr,
+          label: `${yr}E`,
+          isActual: false,
+          segments: { search, youtube, network, subs, cloud, otherBets },
+          segGrowth: {
+            search: gSearch * 100,
+            youtube: gYt * 100,
+            network: gNet * 100,
+            subs: gSubs * 100,
+            cloud: cloudGrowthByYear[yr] * 100,
+            otherBets: ((otherBets / prev.segments.otherBets) - 1) * 100,
+          },
+          totalRev,
+          revYoY,
+          servicesRev,
+          servicesOI,
+          cloudOI,
+          sharedDrag,
+          capex,
+          baselineCapex,
+          excessCapex,
+          daDrag,
+          daDragPct,
+          coreOpInc,
+          opMargin,
+          netInterest,
+          preTaxInc,
+          taxExpense,
+          coreNetInc,
+          priorShares,
+          shareChangePct,
+          shares,
+          coreEps,
+          pe,
+          corePrice,
+          waymoVal,
+          waymoPerShare,
+          impliedPrice,
+          impliedMktCapT,
+          upsidePct,
+        };
+
+        results.push(row);
+        prev = row;
+      }
+
+      return results;
+    }
+
+    // ------------------------------------------------------------------
+    // 4. FORMATTING HELPERS
+    // ------------------------------------------------------------------
+    const fmtDollar = (v, dec = 2) => {
+      if (!Number.isFinite(v)) return '--';
+      const sign = v < 0 ? '-' : '';
+      return `${sign}$${Math.abs(v).toFixed(dec)}`;
+    };
+
+    const fmtBillion = (v, dec = 1) => {
+      if (!Number.isFinite(v)) return '--';
+      const sign = v < 0 ? '-' : '';
+      return `${sign}$${Math.abs(v).toFixed(dec)}B`;
+    };
+
+    const fmtPct = (v, dec = 1, showPlus = false) => {
+      if (!Number.isFinite(v)) return '--';
+      const sign = v > 0 && showPlus ? '+' : '';
+      return `${sign}${v.toFixed(dec)}%`;
+    };
+
+    // ------------------------------------------------------------------
+    // 5. CUSTOM CHART.JS PLUGIN: $291.71 HORIZONTAL REFERENCE LINE
+    // ------------------------------------------------------------------
+    const refLinePlugin = {
+      id: 'refLinePlugin',
+      afterDatasetsDraw(chart) {
+        const { ctx, chartArea, scales } = chart;
+        if (!chartArea || !scales.y) return;
+        const yPos = scales.y.getPixelForValue(ANCHOR.currentPrice);
+        if (yPos < chartArea.top || yPos > chartArea.bottom) return;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.setLineDash([6, 4]);
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = '#f59e0b';
+        ctx.moveTo(chartArea.left, yPos);
+        ctx.lineTo(chartArea.right, yPos);
+        ctx.stroke();
+
+        // Crisp pill label on the right side
+        const labelText = `Current: $${ANCHOR.currentPrice.toFixed(2)}`;
+        ctx.font = '600 10px "JetBrains Mono", monospace';
+        const textWidth = ctx.measureText(labelText).width;
+        const padX = 6;
+        const boxW = textWidth + padX * 2;
+        const boxH = 18;
+        const boxX = chartArea.right - boxW - 4;
+        const boxY = Math.max(chartArea.top + 2, yPos - boxH - 4);
+
+        ctx.setLineDash([]);
+        ctx.fillStyle = 'rgba(245, 158, 11, 0.18)';
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.6)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(boxX, boxY, boxW, boxH, 4);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#fbbf24';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(labelText, boxX + padX, boxY + boxH / 2 + 0.5);
+        ctx.restore();
+      },
+    };
+
+    // ------------------------------------------------------------------
+    // 6. UI RENDERERS
+    // ------------------------------------------------------------------
+    function renderKPIs(results) {
+      const r27 = results.find(r => r.yearNum === 2027);
+      const r30 = results.find(r => r.yearNum === 2030);
+
+      // 2027E
+      document.getElementById('kpi-2027-price').textContent = fmtDollar(r27.impliedPrice, 2);
+      const up27El = document.getElementById('kpi-2027-upside');
+      up27El.textContent = fmtPct(r27.upsidePct, 1, true);
+      up27El.className = `px-2 py-0.5 rounded-md text-[11px] font-mono font-bold tabular-nums ${
+        r27.upsidePct >= 0
+          ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+          : 'bg-rose-500/15 text-rose-400 border border-rose-500/30'
+      }`;
+      document.getElementById('kpi-2027-sub').textContent =
+        `${r27.pe}x Core EPS ${fmtDollar(r27.coreEps)}${state.waymoEnabled ? ` + ${fmtDollar(r27.waymoPerShare, 1)} SOTP` : ''}`;
+
+      // 2030E Price & 4Y CAGR (Dec 2026 -> Dec 2030)
+      document.getElementById('kpi-2030-price').textContent = fmtDollar(r30.impliedPrice, 2);
+      const up30El = document.getElementById('kpi-2030-upside');
+      up30El.textContent = fmtPct(r30.upsidePct, 1, true);
+      up30El.className = `px-2 py-0.5 rounded-md text-[11px] font-mono font-bold tabular-nums ${
+        r30.upsidePct >= 0
+          ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+          : 'bg-rose-500/15 text-rose-400 border border-rose-500/30'
+      }`;
+      const cagr4y = r30.impliedPrice > 0
+        ? (Math.pow(r30.impliedPrice / ANCHOR.currentPrice, 1 / 4) - 1) * 100
+        : -100;
+      document.getElementById('kpi-2030-cagr').textContent =
+        `4Y CAGR: ${fmtPct(cagr4y, 1, true)} | ${r30.pe}x Core EPS ${fmtDollar(r30.coreEps)}`;
+
+      // 2030E Revenue
+      document.getElementById('kpi-2030-rev').textContent = fmtBillion(r30.totalRev, 1);
+      const cloudMix30 = (r30.segments.cloud / r30.totalRev) * 100;
+      document.getElementById('kpi-2030-cloud-sub').textContent =
+        `Cloud: ${fmtBillion(r30.segments.cloud, 1)} (${cloudMix30.toFixed(1)}% mix)`;
+
+      // 2030E Implied Market Cap
+      document.getElementById('kpi-2030-mcap').textContent = `$${r30.impliedMktCapT.toFixed(2)}T`;
+      document.getElementById('kpi-2030-shares-sub').textContent =
+        `Shares: ${r30.shares.toFixed(2)}B • OI Mgn: ${r30.opMargin.toFixed(1)}%`;
+
+      // Chart Header Badges
+      document.getElementById('chart1-sotp-tag').classList.toggle('hidden', !state.waymoEnabled);
+      document.getElementById('chart2-cloud-share').textContent =
+        `2030E Cloud Mix: ${cloudMix30.toFixed(1)}%`;
+
+      // Dynamic Helper Readouts inside Cards A & B
+      const r28 = results.find(r => r.yearNum === 2028);
+      const r29 = results.find(r => r.yearNum === 2029);
+      document.getElementById('cloud-taper-note').textContent =
+        `Taper: '27E ${r27.segGrowth.cloud.toFixed(0)}% → '28E ${r28.segGrowth.cloud.toFixed(0)}% → '29E ${r29.segGrowth.cloud.toFixed(0)}% → '30E ${r30.segGrowth.cloud.toFixed(0)}%`;
+
+      const peakDragRow = results.slice(1).reduce((max, row) => (row.daDragPct > max.daDragPct ? row : max), results[1]);
+      document.getElementById('da-drag-readout').textContent =
+        `6-yr Server/TPU Inc. D&A Drag: Peak ${peakDragRow.daDragPct.toFixed(1)}% of Rev (${fmtBillion(peakDragRow.daDrag, 1)}) in ${peakDragRow.label}`;
+    }
+
+    function renderCharts(results) {
+      const labels = results.map(r => r.label);
+      const prices = results.map(r => +r.impliedPrice.toFixed(2));
+      const maxPrice = Math.max(...prices, ANCHOR.currentPrice * 1.15);
+
+      // Chart 1: Price Target Trajectory
+      const ctx1 = document.getElementById('priceTrajectoryChart').getContext('2d');
+      const barColors = results.map(r => {
+        if (r.isActual) return 'rgba(100, 116, 139, 0.55)';
+        return r.impliedPrice >= ANCHOR.currentPrice
+          ? 'rgba(59, 130, 246, 0.72)'
+          : 'rgba(244, 63, 94, 0.65)';
+      });
+      const borderColors = results.map(r => {
+        if (r.isActual) return '#94a3b8';
+        return r.impliedPrice >= ANCHOR.currentPrice ? '#60a5fa' : '#fb7185';
+      });
+
+      if (priceChart) {
+        priceChart.data.labels = labels;
+        priceChart.data.datasets[0].data = prices;
+        priceChart.data.datasets[0].backgroundColor = barColors;
+        priceChart.data.datasets[0].borderColor = borderColors;
+        priceChart.data.datasets[1].data = prices;
+        priceChart.options.scales.y.suggestedMax = Math.ceil((maxPrice * 1.12) / 50) * 50;
+        priceChart.update('none');
+      } else {
+        priceChart = new Chart(ctx1, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              {
+                type: 'bar',
+                label: 'Implied Price ($)',
+                data: prices,
+                backgroundColor: barColors,
+                borderColor: borderColors,
+                borderWidth: 1.5,
+                borderRadius: 6,
+                barPercentage: 0.58,
+                order: 2,
+              },
+              {
+                type: 'line',
+                label: 'Trajectory',
+                data: prices,
+                borderColor: '#10b981',
+                backgroundColor: '#10b981',
+                borderWidth: 2,
+                pointRadius: 4,
+                pointHoverRadius: 6,
+                pointBackgroundColor: '#090d16',
+                pointBorderColor: '#10b981',
+                pointBorderWidth: 2,
+                tension: 0.25,
+                order: 1,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: '#090d16',
+                borderColor: '#374151',
+                borderWidth: 1,
+                titleColor: '#f9fafb',
+                bodyColor: '#d1d5db',
+                padding: 10,
+                displayColors: false,
+                callbacks: {
+                  label: (ctx) => {
+                    if (ctx.datasetIndex === 1) return null;
+                    const row = lastModelResults[ctx.dataIndex];
+                    const lines = [
+                      `Target Price: ${fmtDollar(row.impliedPrice)}`,
+                      `vs. Current: ${fmtPct(row.upsidePct, 1, true)}`,
+                      `Core EPS: ${fmtDollar(row.coreEps)} (${row.pe.toFixed(1)}x P/E)`,
+                    ];
+                    if (row.waymoPerShare > 0) {
+                      lines.push(`Waymo SOTP: +${fmtDollar(row.waymoPerShare)}/sh`);
+                    }
+                    return lines;
+                  },
+                },
+              },
+            },
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: { color: '#9ca3af', font: { family: 'JetBrains Mono', size: 11 } },
+              },
+              y: {
+                beginAtZero: true,
+                suggestedMax: Math.ceil((maxPrice * 1.12) / 50) * 50,
+                grid: { color: 'rgba(31, 41, 55, 0.7)' },
+                ticks: {
+                  color: '#9ca3af',
+                  font: { family: 'JetBrains Mono', size: 11 },
+                  callback: (v) => `$${v}`,
+                },
+              },
+            },
+          },
+          plugins: [refLinePlugin],
+        });
+      }
+
+      // Chart 2: Stacked Revenue Mix by Segment
+      const ctx2 = document.getElementById('revenueMixChart').getContext('2d');
+      const segDatasets = [
+        { label: 'Search & AI Mode', data: results.map(r => +r.segments.search.toFixed(1)), backgroundColor: '#3b82f6' },
+        { label: 'Cloud & TPUs', data: results.map(r => +r.segments.cloud.toFixed(1)), backgroundColor: '#10b981' },
+        { label: 'Subs & Devices', data: results.map(r => +r.segments.subs.toFixed(1)), backgroundColor: '#f59e0b' },
+        { label: 'YouTube Ads', data: results.map(r => +r.segments.youtube.toFixed(1)), backgroundColor: '#f43f5e' },
+        { label: 'Network', data: results.map(r => +r.segments.network.toFixed(1)), backgroundColor: '#64748b' },
+        { label: 'Other Bets', data: results.map(r => +r.segments.otherBets.toFixed(1)), backgroundColor: '#a855f7' },
+      ];
+
+      if (revChart) {
+        revChart.data.labels = labels;
+        segDatasets.forEach((ds, idx) => {
+          revChart.data.datasets[idx].data = ds.data;
+        });
+        revChart.update('none');
+      } else {
+        revChart = new Chart(ctx2, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: segDatasets.map(ds => ({
+              ...ds,
+              borderRadius: 2,
+              barPercentage: 0.62,
+            })),
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: {
+                  color: '#9ca3af',
+                  boxWidth: 10,
+                  boxHeight: 10,
+                  padding: 12,
+                  font: { family: 'Inter', size: 11 },
+                },
+              },
+              tooltip: {
+                backgroundColor: '#090d16',
+                borderColor: '#374151',
+                borderWidth: 1,
+                titleColor: '#f9fafb',
+                bodyColor: '#d1d5db',
+                padding: 10,
+                callbacks: {
+                  footer: (items) => {
+                    const row = lastModelResults[items[0].dataIndex];
+                    return `Total Revenue: ${fmtBillion(row.totalRev, 1)}`;
+                  },
+                  label: (ctx) => ` ${ctx.dataset.label}: $${ctx.parsed.y.toFixed(1)}B`,
+                },
+              },
+            },
+            scales: {
+              x: {
+                stacked: true,
+                grid: { display: false },
+                ticks: { color: '#9ca3af', font: { family: 'JetBrains Mono', size: 11 } },
+              },
+              y: {
+                stacked: true,
+                grid: { color: 'rgba(31, 41, 55, 0.7)' },
+                ticks: {
+                  color: '#9ca3af',
+                  font: { family: 'JetBrains Mono', size: 11 },
+                  callback: (v) => `$${v}B`,
+                },
+              },
+            },
+          },
+        });
+      }
+    }
+
+    function renderTable(results) {
+      const tbody = document.getElementById('model-table-body');
+      tbody.innerHTML = results.map(r => {
+        const upsideClass = r.isActual
+          ? 'text-gray-400'
+          : r.upsidePct >= 0
+            ? 'text-emerald-400'
+            : 'text-rose-400';
+
+        const rowBg = r.isActual
+          ? 'bg-[#090d16]/50 text-gray-300'
+          : r.yearNum === 2030
+            ? 'bg-emerald-500/[0.04] hover:bg-emerald-500/[0.08]'
+            : 'hover:bg-gray-800/40';
+
+        return `
+          <tr class="${rowBg} transition-colors">
+            <td class="py-3.5 px-4 text-left sticky left-0 ${r.isActual ? 'bg-[#0b101b]' : 'bg-[#111827]'} z-10 font-sans">
+              <div class="flex items-center gap-2">
+                <span class="font-bold ${r.isActual ? 'text-gray-300' : 'text-white'}">${r.label}</span>
+                ${r.isActual ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-gray-800 text-gray-400 font-mono">ACT</span>' : ''}
+              </div>
+            </td>
+            <td class="py-3.5 px-3">
+              <div class="font-semibold text-white">${fmtBillion(r.totalRev, 1)}</div>
+              <div class="text-[11px] ${r.revYoY !== null ? 'text-blue-400' : 'text-gray-500'}">
+                ${r.revYoY !== null ? fmtPct(r.revYoY, 1, true) : 'Actual'}
+              </div>
+            </td>
+            <td class="py-3.5 px-3">
+              <div class="font-semibold text-emerald-400">${fmtBillion(r.segments.cloud, 1)}</div>
+              <div class="text-[11px] text-gray-400">
+                ${r.segGrowth.cloud !== null ? fmtPct(r.segGrowth.cloud, 0, true) : '14.4% mix'}
+              </div>
+            </td>
+            <td class="py-3.5 px-3">
+              <div class="font-semibold text-white">${fmtBillion(r.coreOpInc, 1)}</div>
+              <div class="text-[11px] text-gray-400">${r.opMargin.toFixed(1)}% mgn</div>
+            </td>
+            <td class="py-3.5 px-3">
+              <div class="text-gray-200">${fmtBillion(r.capex, 1)}</div>
+              <div class="text-[11px] ${r.daDrag > 0 ? 'text-amber-400' : 'text-gray-500'}">
+                ${r.daDrag > 0 ? `-${fmtBillion(r.daDrag, 1)} D&A` : 'Baseline'}
+              </div>
+            </td>
+            <td class="py-3.5 px-3 font-semibold text-gray-100">${fmtBillion(r.coreNetInc, 1)}</td>
+            <td class="py-3.5 px-3">
+              <div class="text-gray-200">${r.shares.toFixed(2)}B</div>
+              <div class="text-[11px] ${r.shareChangePct > 0 ? 'text-rose-400' : r.shareChangePct < 0 ? 'text-emerald-400' : 'text-gray-500'}">
+                ${r.isActual ? 'Diluted' : fmtPct(r.shareChangePct, 1, true)}
+              </div>
+            </td>
+            <td class="py-3.5 px-3 font-bold text-white">${fmtDollar(r.coreEps, 2)}</td>
+            <td class="py-3.5 px-3 text-gray-300">${r.pe.toFixed(1)}x</td>
+            <td class="py-3.5 px-4">
+              <div class="font-bold text-sm sm:text-base ${r.isActual ? 'text-amber-400' : 'text-white'}">
+                ${fmtDollar(r.impliedPrice, 2)}
+                ${!r.isActual ? `<span class="text-[11px] ml-1 ${upsideClass}">(${fmtPct(r.upsidePct, 1, true)})</span>` : ''}
+              </div>
+              <div class="text-[11px] text-gray-400">
+                $${r.impliedMktCapT.toFixed(2)}T Cap${r.waymoPerShare > 0 ? ` • +${fmtDollar(r.waymoPerShare, 1)} SOTP` : ''}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderAccordions(results) {
+      const container = document.getElementById('math-accordions');
+      const proj = results.filter(r => !r.isActual);
+
+      container.innerHTML = proj.map(r => {
+        const isOpen = openAccordions.has(r.yearNum);
+        const upsideBadge = r.upsidePct >= 0
+          ? `<span class="text-emerald-400 font-semibold">${fmtPct(r.upsidePct, 1, true)}</span>`
+          : `<span class="text-rose-400 font-semibold">${fmtPct(r.upsidePct, 1, true)}</span>`;
+
+        return `
+          <div class="bg-[#111827] border border-[#1f2937] rounded-2xl overflow-hidden">
+            <button type="button" onclick="toggleAccordion(${r.yearNum})"
+              class="w-full px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 text-left hover:bg-gray-800/40 transition-colors cursor-pointer">
+              <div class="flex items-center gap-3">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-blue-500/15 text-blue-400 border border-blue-500/30">${r.label}</span>
+                <span class="text-xs sm:text-sm font-semibold text-white">Show Segment &amp; Valuation Math</span>
+              </div>
+              <div class="flex items-center gap-3 sm:gap-4 font-mono text-xs tabular-nums">
+                <span class="text-gray-400 hidden sm:inline">Rev: <strong class="text-gray-200">${fmtBillion(r.totalRev, 1)}</strong></span>
+                <span class="text-gray-400 hidden md:inline">Core EPS: <strong class="text-gray-200">${fmtDollar(r.coreEps)}</strong></span>
+                <span class="text-white font-bold">${fmtDollar(r.impliedPrice)} <span class="text-[11px] font-normal">(${upsideBadge})</span></span>
+                <svg class="w-4 h-4 text-gray-400 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+            </button>
+
+            <div class="${isOpen ? 'block' : 'hidden'} px-4 sm:px-5 pb-5 pt-3 border-t border-[#1f2937] bg-[#090d16]/50">
+              <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs font-mono tabular-nums">
+
+                <!-- Column 1: Segment Revenue Build -->
+                <div class="bg-[#111827] border border-[#1f2937] rounded-xl p-3.5 space-y-2">
+                  <div class="text-[11px] font-sans font-bold uppercase tracking-wider text-blue-400 pb-1.5 border-b border-[#1f2937]">
+                    1. Segment Revenue Build
+                  </div>
+                  <div class="flex justify-between"><span class="text-gray-400">Search &amp; AI Mode (${fmtPct(r.segGrowth.search, 1, true)})</span><span class="text-gray-200">${fmtBillion(r.segments.search, 1)}</span></div>
+                  <div class="flex justify-between"><span class="text-gray-400">YouTube Ads (${fmtPct(r.segGrowth.youtube, 1, true)})</span><span class="text-gray-200">${fmtBillion(r.segments.youtube, 1)}</span></div>
+                  <div class="flex justify-between"><span class="text-gray-400">Google Network (${fmtPct(r.segGrowth.network, 1, true)})</span><span class="text-gray-200">${fmtBillion(r.segments.network, 1)}</span></div>
+                  <div class="flex justify-between"><span class="text-gray-400">Subs &amp; Devices (${fmtPct(r.segGrowth.subs, 1, true)})</span><span class="text-gray-200">${fmtBillion(r.segments.subs, 1)}</span></div>
+                  <div class="flex justify-between text-emerald-400"><span>Cloud &amp; TPUs (${fmtPct(r.segGrowth.cloud, 1, true)})</span><span class="font-semibold">${fmtBillion(r.segments.cloud, 1)}</span></div>
+                  <div class="flex justify-between"><span class="text-gray-400">Other Bets</span><span class="text-gray-200">${fmtBillion(r.segments.otherBets, 1)}</span></div>
+                  <div class="flex justify-between pt-2 border-t border-[#1f2937] font-bold text-white">
+                    <span>Total Revenue (${fmtPct(r.revYoY, 1, true)})</span>
+                    <span>${fmtBillion(r.totalRev, 1)}</span>
+                  </div>
+                </div>
+
+                <!-- Column 2: Operating Income & D&A Bridge -->
+                <div class="bg-[#111827] border border-[#1f2937] rounded-xl p-3.5 space-y-2">
+                  <div class="text-[11px] font-sans font-bold uppercase tracking-wider text-amber-400 pb-1.5 border-b border-[#1f2937]">
+                    2. Operating Profit &amp; D&amp;A Drag
+                  </div>
+                  <div class="flex justify-between"><span class="text-gray-400">Services OI (${state.servicesMargin.toFixed(1)}% × ${fmtBillion(r.servicesRev, 0)})</span><span class="text-gray-200">${fmtBillion(r.servicesOI, 1)}</span></div>
+                  <div class="flex justify-between"><span class="text-gray-400">Cloud OI (${state.cloudMargin.toFixed(1)}% × ${fmtBillion(r.segments.cloud, 0)})</span><span class="text-emerald-400">${fmtBillion(r.cloudOI, 1)}</span></div>
+                  <div class="flex justify-between"><span class="text-gray-400">Shared AI R&amp;D &amp; Other Bets</span><span class="text-rose-400">-${fmtBillion(r.sharedDrag, 1)}</span></div>
+                  <div class="flex justify-between"><span class="text-gray-400">6-yr CapEx Inc. D&amp;A (${r.daDragPct.toFixed(1)}% rev)</span><span class="text-amber-400">-${fmtBillion(r.daDrag, 1)}</span></div>
+                  <div class="flex justify-between pt-1.5 border-t border-[#1f2937] font-semibold text-white">
+                    <span>Core OpInc (${r.opMargin.toFixed(1)}% mgn)</span>
+                    <span>${fmtBillion(r.coreOpInc, 1)}</span>
+                  </div>
+                  <div class="flex justify-between"><span class="text-gray-400">Less: Net Interest Expense</span><span class="text-rose-400">-${fmtBillion(r.netInterest, 1)}</span></div>
+                  <div class="flex justify-between"><span class="text-gray-400">Less: Core Tax (${state.taxRate.toFixed(1)}%)</span><span class="text-gray-400">-${fmtBillion(r.taxExpense, 1)}</span></div>
+                  <div class="flex justify-between pt-1.5 border-t border-[#1f2937] font-bold text-white">
+                    <span>Core Operating Net Income</span>
+                    <span>${fmtBillion(r.coreNetInc, 1)}</span>
+                  </div>
+                </div>
+
+                <!-- Column 3: Shares & Valuation Formula -->
+                <div class="bg-[#111827] border border-[#1f2937] rounded-xl p-3.5 space-y-2 flex flex-col justify-between">
+                  <div class="space-y-2">
+                    <div class="text-[11px] font-sans font-bold uppercase tracking-wider text-emerald-400 pb-1.5 border-b border-[#1f2937]">
+                      3. Share Bridge &amp; Target Math
+                    </div>
+                    <div class="flex justify-between"><span class="text-gray-400">Prior Diluted Shares</span><span class="text-gray-200">${r.priorShares.toFixed(2)}B</span></div>
+                    <div class="flex justify-between"><span class="text-gray-400">Annual Net Change</span><span class="${r.shareChangePct > 0 ? 'text-rose-400' : 'text-emerald-400'}">${fmtPct(r.shareChangePct, 2, true)}</span></div>
+                    <div class="flex justify-between font-semibold text-gray-100"><span>Ending Diluted Shares</span><span>${r.shares.toFixed(2)}B</span></div>
+                    <div class="flex justify-between pt-1.5 border-t border-[#1f2937]"><span class="text-gray-400">Core EPS (${fmtBillion(r.coreNetInc, 1)} ÷ ${r.shares.toFixed(2)}B)</span><span class="text-white font-bold">${fmtDollar(r.coreEps, 2)}</span></div>
+                    <div class="flex justify-between"><span class="text-gray-400">Core Value (${r.pe}x × ${fmtDollar(r.coreEps, 2)})</span><span class="text-blue-400 font-semibold">${fmtDollar(r.corePrice, 2)}</span></div>
+                    <div class="flex justify-between">
+                      <span class="text-gray-400">Waymo / Other Bets SOTP</span>
+                      <span class="${r.waymoPerShare > 0 ? 'text-emerald-400 font-semibold' : 'text-gray-500'}">
+                        ${r.waymoPerShare > 0 ? `+${fmtDollar(r.waymoPerShare, 2)} (${fmtBillion(r.waymoVal, 0)})` : 'Off ($0.00)'}
+                      </span>
+                    </div>
+                  </div>
+                  <div class="pt-2.5 mt-2 border-t border-emerald-500/30 flex justify-between items-baseline">
+                    <span class="font-sans font-bold text-emerald-400 text-xs uppercase">${r.label} Target Price</span>
+                    <div class="text-right">
+                      <div class="text-base font-extrabold text-white">${fmtDollar(r.impliedPrice, 2)}</div>
+                      <div class="text-[11px] text-gray-400">Mkt Cap: $${r.impliedMktCapT.toFixed(2)}T</div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ------------------------------------------------------------------
+    // 7. INPUT SYNC & PRESET MANAGEMENT
+    // ------------------------------------------------------------------
+    const INPUT_KEYS = [
+      'cloudGrowth27', 'searchGrowth', 'ytGrowth', 'subsGrowth',
+      'servicesMargin', 'cloudMargin', 'peakCapex27', 'taxRate',
+      'dil2627', 'buyback2830', 'netInterest',
+      'pe2026', 'pe2027', 'pe2028', 'pe2029', 'pe2030',
+      'waymo2030',
+    ];
+
+    function syncInputsFromState() {
+      INPUT_KEYS.forEach(k => {
+        const el = document.getElementById(`in-${k}`);
+        if (el) el.value = state[k];
+      });
+      const waymoCheck = document.getElementById('in-waymoEnabled');
+      waymoCheck.checked = state.waymoEnabled;
+      document.getElementById('waymo-slider-wrap').classList.toggle('hidden', !state.waymoEnabled);
+      updateSliderLabels();
+      updatePresetButtons();
+    }
+
+    function updateSliderLabels() {
+      document.getElementById('val-cloudGrowth27').textContent = `${Number(state.cloudGrowth27).toFixed(1)}%`;
+      document.getElementById('val-searchGrowth').textContent = `${Number(state.searchGrowth).toFixed(1)}%`;
+      document.getElementById('val-ytGrowth').textContent = `${Number(state.ytGrowth).toFixed(1)}%`;
+      document.getElementById('val-subsGrowth').textContent = `${Number(state.subsGrowth).toFixed(1)}%`;
+      document.getElementById('val-servicesMargin').textContent = `${Number(state.servicesMargin).toFixed(1)}%`;
+      document.getElementById('val-cloudMargin').textContent = `${Number(state.cloudMargin).toFixed(1)}%`;
+      document.getElementById('val-peakCapex27').textContent = `$${Number(state.peakCapex27).toFixed(0)}B`;
+      document.getElementById('val-taxRate').textContent = `${Number(state.taxRate).toFixed(1)}%`;
+      document.getElementById('val-dil2627').textContent = fmtPct(Number(state.dil2627), 2, true);
+      document.getElementById('val-buyback2830').textContent = fmtPct(Number(state.buyback2830), 2, true);
+      document.getElementById('val-netInterest').textContent = `$${Number(state.netInterest).toFixed(2)}B`;
+      document.getElementById('val-pe2026').textContent = `${state.pe2026}x`;
+      document.getElementById('val-pe2027').textContent = `${state.pe2027}x`;
+      document.getElementById('val-pe2028').textContent = `${state.pe2028}x`;
+      document.getElementById('val-pe2029').textContent = `${state.pe2029}x`;
+      document.getElementById('val-pe2030').textContent = `${state.pe2030}x`;
+      document.getElementById('val-waymo2030').textContent = `$${Number(state.waymo2030).toFixed(0)}B`;
+    }
+
+    function updatePresetButtons() {
+      const styles = {
+        bear: {
+          active: 'bg-rose-500/20 text-rose-300 border-rose-500/60 shadow-sm shadow-rose-900/30',
+          inactive: 'bg-[#090d16] text-gray-400 border-[#1f2937] hover:text-gray-200 hover:border-gray-600',
+        },
+        base: {
+          active: 'bg-blue-500/20 text-blue-300 border-blue-500/60 shadow-sm shadow-blue-900/30',
+          inactive: 'bg-[#090d16] text-gray-400 border-[#1f2937] hover:text-gray-200 hover:border-gray-600',
+        },
+        bull: {
+          active: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/60 shadow-sm shadow-emerald-900/30',
+          inactive: 'bg-[#090d16] text-gray-400 border-[#1f2937] hover:text-gray-200 hover:border-gray-600',
+        },
+      };
+
+      ['bear', 'base', 'bull'].forEach(key => {
+        const btn = document.getElementById(`btn-preset-${key}`);
+        btn.className = `preset-btn flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all duration-150 cursor-pointer ${
+          activePreset === key ? styles[key].active : styles[key].inactive
+        }`;
+      });
+
+      document.getElementById('custom-badge').classList.toggle('hidden', activePreset !== 'custom');
+    }
+
+    function applyPreset(name) {
+      if (!PRESETS[name]) return;
+      state = { ...PRESETS[name] };
+      activePreset = name;
+      syncInputsFromState();
+      recalculateAndRender();
+      showToast(`Loaded ${name.charAt(0).toUpperCase() + name.slice(1)} Case scenario`);
+    }
+
+    function recalculateAndRender() {
+      try {
+        lastModelResults = calculateModel(state);
+        renderKPIs(lastModelResults);
+        renderCharts(lastModelResults);
+        renderTable(lastModelResults);
+        renderAccordions(lastModelResults);
+      } catch (err) {
+        console.error('Model calculation error:', err);
+        showToast('Calculation error — resetting to defaults');
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // 8. INTERACTIVE UI CONTROLS (COLLAPSE, ACCORDION, CLIPBOARD, TOAST)
+    // ------------------------------------------------------------------
+    function toggleCard(bodyId, chevId) {
+      const body = document.getElementById(bodyId);
+      const chev = document.getElementById(chevId);
+      const isHidden = body.classList.toggle('hidden');
+      chev.classList.toggle('rotate-180', !isHidden);
+    }
+
+    function toggleAllAssumptionCards() {
+      allCardsExpanded = !allCardsExpanded;
+      const bodies = ['card-a-body', 'card-b-body', 'card-c-body', 'card-d-body'];
+      const chevs = ['card-a-chev', 'card-b-chev', 'card-c-chev', 'card-d-chev'];
+      bodies.forEach((id, i) => {
+        document.getElementById(id).classList.toggle('hidden', !allCardsExpanded);
+        document.getElementById(chevs[i]).classList.toggle('rotate-180', allCardsExpanded);
+      });
+      document.getElementById('btn-toggle-cards').textContent =
+        allCardsExpanded ? 'Collapse All Cards' : 'Expand All Cards';
+    }
+
+    function toggleAccordion(yr) {
+      if (openAccordions.has(yr)) {
+        openAccordions.delete(yr);
+      } else {
+        openAccordions.add(yr);
+      }
+      renderAccordions(lastModelResults);
+    }
+
+    function toggleAllAccordions() {
+      const btn = document.getElementById('btn-toggle-accordions');
+      if (openAccordions.size < 5) {
+        openAccordions = new Set([2026, 2027, 2028, 2029, 2030]);
+        btn.textContent = 'Collapse All Years';
+      } else {
+        openAccordions.clear();
+        btn.textContent = 'Expand All Years';
+      }
+      renderAccordions(lastModelResults);
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = message;
+      toast.classList.remove('toast-exit');
+      toast.classList.add('toast-enter');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('toast-enter');
+        toast.classList.add('toast-exit');
+      }, 2600);
+    }
+
+    // Copy clean FinTwit / X summary using execCommand('copy') for iFrame compatibility
+    function copyFinTwitSummary() {
+      const proj = lastModelResults.filter(r => !r.isActual);
+      const r30 = lastModelResults.find(r => r.yearNum === 2030);
+      const cagr4y = r30.impliedPrice > 0
+        ? (Math.pow(r30.impliedPrice / ANCHOR.currentPrice, 1 / 4) - 1) * 100
+        : -100;
+      const presetLabel = activePreset === 'custom'
+        ? 'Custom'
+        : `${activePreset.charAt(0).toUpperCase() + activePreset.slice(1)} Case`;
+
+      const lines = [
+        `$GOOGL Open-Source Financial Model 1.0 (${presetLabel})`,
+        `Current: $291.71 (~$3.58T Mkt Cap) | Cloud Backlog: $561B`,
+        ``,
+        `Core Operating Price Targets (ex-equity MTM swings):`,
+        ...proj.map(r => `• ${r.label}: ${fmtDollar(r.impliedPrice)} (${r.pe}x Core EPS ${fmtDollar(r.coreEps)} | ${fmtPct(r.upsidePct, 1, true)})`),
+        ``,
+        `Key Assumptions:`,
+        `• Cloud & TPU: +${state.cloudGrowth27}% in '27E → ${fmtBillion(r30.segments.cloud, 0)} by '30E`,
+        `• 2027E Peak AI CapEx: $${state.peakCapex27}B (6-yr server D&A modeled)`,
+        `• Dilution '26–'27: ${fmtPct(state.dil2627, 1, true)}/yr | Buybacks '28–'30: ${fmtPct(state.buyback2830, 1, true)}/yr`,
+        state.waymoEnabled ? `• Waymo SOTP: +$${state.waymo2030}B by 2030E included` : `• Pure Core Operating P/E (Waymo SOTP excluded)`,
+        ``,
+        `2030E Total Rev: ${fmtBillion(r30.totalRev, 1)} | Mkt Cap: $${r30.impliedMktCapT.toFixed(2)}T | 4Y CAGR: ${fmtPct(cagr4y, 1, true)}`,
+      ];
+
+      const summaryText = lines.join('\n');
+
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = summaryText;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) {
+          showToast('X / FinTwit model summary copied to clipboard!');
+        } else {
+          showToast('Copy blocked by browser — try again.');
+        }
+      } catch (err) {
+        console.error('Clipboard error:', err);
+        showToast('Could not copy summary to clipboard.');
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // 9. INITIALIZATION & EVENT LISTENERS
+    // ------------------------------------------------------------------
+    function bindListeners() {
+      INPUT_KEYS.forEach(k => {
+        const el = document.getElementById(`in-${k}`);
+        if (!el) return;
+        el.addEventListener('input', (e) => {
+          state[k] = parseFloat(e.target.value);
+          activePreset = 'custom';
+          updateSliderLabels();
+          updatePresetButtons();
+          recalculateAndRender();
+        });
+      });
+
+      const waymoCheck = document.getElementById('in-waymoEnabled');
+      waymoCheck.addEventListener('change', (e) => {
+        state.waymoEnabled = e.target.checked;
+        document.getElementById('waymo-slider-wrap').classList.toggle('hidden', !state.waymoEnabled);
+        activePreset = 'custom';
+        updatePresetButtons();
+        recalculateAndRender();
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      bindListeners();
+      syncInputsFromState();
+      recalculateAndRender();
+    });
+  </script>
+</body>
+</html>
